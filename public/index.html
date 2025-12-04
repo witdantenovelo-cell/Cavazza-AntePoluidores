@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zonas dos Mares 🌊</title>
+  <link rel="stylesheet" href="style.css" />
+    <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="light-effect"></div>
+  <div class="bubbles"></div>
+  <div class="fish"></div>
+
+  <header>
+    <h1>🌊 Zonas dos Mares 🌊</h1>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#zonas">Zonas</a></li>
+        <li><a href="#curiosidades">Curiosidades</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <div class="overlay">
+      <h2>Explore as Profundezas do Oceano</h2>
+      <p>Descubra as zonas misteriosas que compõem o fundo do mar e conheça a vida escondida sob as ondas.</p>
+      <div class="botoes">
+        <button id="abrirIA">🤖 IA de Reconhecimento</button>
+        <button id="btnAbrirChatbot">💬 Chat-bot</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="sobre">
+      <h2>Sobre o Oceano</h2>
+      <p>O oceano cobre mais de 70% da superfície do nosso planeta. Ele é essencial para a regulação do clima, abriga milhões de espécies e é responsável por gerar mais da metade do oxigênio que respiramos.</p>
+      <p>Apesar de sua importância, ainda conhecemos menos de 5% de toda a sua extensão. As diferentes zonas oceânicas variam conforme a profundidade, pressão, temperatura e quantidade de luz solar que as alcança.</p>
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Superfície do oceano" class="imagem-sobre" />
+    </section>
+
+    <section id="zonas">
+      <h2>Zonas dos Mares</h2>
+      <div class="zonas-container">
+        <div class="zona">
+          <img src="static/20251030_1409_Zona Epipelágica_simple_compose_01k8v1d30qe4esw1vd3gk3wkw5.png" alt="Zona Epipelágica" />
+          <h3>Zona Epipelágica (Zona da Luz)</h3>
+          <p>Vai da superfície até cerca de 200 metros de profundidade. É a zona onde há luz solar suficiente para a fotossíntese. Peixes coloridos, golfinhos e plâncton vivem aqui.</p>
+        </div>
+        <div class="zona">
+          <img src="static/20251030_1411_Zona Mesopelágica_simple_compose_01k8v1h9qmeths5tpwr9r8wrst.png" alt="Zona Mesopelágica" />
+          <h3>Zona Mesopelágica (Zona do Crepúsculo)</h3>
+          <p>Entre 200 e 1000 metros. A luz começa a desaparecer e surgem criaturas bioluminescentes, como lulas e peixes-lanterna.</p>
+        </div>
+        <div class="zona">
+          <img src="static/20251030_1417_Zona Batipelágica Misteriosa_simple_compose_01k8v1wc0bfby9yzmygdq8knbk.png" alt="Zona Batipelágica" />
+          <h3>Zona Batipelágica</h3>
+          <p>Entre 1000 e 4000 metros. Escuridão total, frio intenso e criaturas de aparência assustadora como o peixe-diabo.</p>
+        </div>
+        <div class="zona">
+          <img src="static/20251030_1413_Zona Abissopelágica_simple_compose_01k8v1qhexfvh88yh2437jdc7y.png" alt="Zona Abissal" />
+          <h3>Zona Abissal</h3>
+          <p>De 4000 a 6000 metros. Pressões altíssimas e vida adaptada a condições extremas. Habitada por pepinos-do-mar e vermes gigantes.</p>
+        </div>
+        <div class="zona">
+          <img src="static/20251030_1415_Zona Hadal_simple_compose_01k8v1s64fe9mtdcepfskd1216.png" alt="Zona Hadal" />
+          <h3>Zona Hadal</h3>
+          <p>Mais de 6000 metros de profundidade, localizada nas fossas oceânicas. É o ambiente mais inóspito do planeta, com temperaturas quase congelantes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="curiosidades">
+      <h2>Curiosidades</h2>
+      <ul>
+        <li>🌍 O ponto mais profundo conhecido é a Fossa das Marianas, com cerca de 11 mil metros.</li>
+        <li>🐙 Algumas criaturas das profundezas conseguem gerar luz própria por bioluminescência.</li>
+        <li>🌬️ O oceano é responsável por absorver cerca de 30% do CO₂ emitido pela humanidade.</li>
+        <li>🦈 O maior peixe do mundo é o tubarão-baleia, que pode ultrapassar 12 metros de comprimento.</li>
+      </ul>
+    </section>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+      <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+</body>
